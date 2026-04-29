@@ -1,0 +1,18 @@
+{
+  "activities": [
+    { "name": "Gaming", "duration": 171, "category": "Leisure" },
+    { "name": "Netflix", "duration": 130, "category": "Leisure" },
+    { "name": "Social media", "duration": 94, "category": "Leisure" },
+    { "name": "Online shopping", "duration": 27, "category": "Leisure" },
+    { "name": "Reading comics", "duration": 39, "category": "Leisure" },
+    { "name": "Music listening", "duration": 94, "category": "Leisure" }
+  ],
+  "goals": [
+    { "title": "Reduce gaming time to (mins)", "target": 0 },
+    { "title": "Limit Netflix to (mins)", "target": 0 },
+    { "title": "Limit social media to (mins)", "target": 0 },
+    { "title": "Keep online shopping under (mins)", "target": 0 },
+    { "title": "Keep reading comics under (mins)", "target": 0 },
+    { "title": "Limit listening to music (mins)", "target": 0 }
+  ]
+}

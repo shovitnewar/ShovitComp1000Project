@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SN ChronoTrack Prototype</title>
+  <link rel="stylesheet" href="chronotrack.css">
+</head>
+<body>
+  <header>
+    <h1>SN ChronoTrack</h1>
+    <p>A habit tracker that helps build good habits and break bad ones.</p>
+  </header>
+  <main>
+    <section class="upload-section">
+      <h2>Upload JSON File</h2>
+      <input type="file" id="jsonFileInput" accept=".json">
+      <p class="hint">Select a JSON file containing your activities and goals.</p>
+    </section>
+    <section class="activities-section">
+      <h2>Activities</h2>
+      <table id="activitiesTable">
+        <thead>
+          <tr>
+            <th>Activity</th>
+            <th>Category</th>
+            <th>Duration (mins)</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!--This will be filled by JS-->
+        </tbody>
+      </table>
+    </section>
+    <section class="goals-section">
+      <h2>Goals</h2>
+      <div id="goalsContainer">
+        <!--This will also be filled by JS-->
+      </div>
+      <button id="saveGoalsBtn" disabled>Save Updated Goals to JSON</button>
+      <pre id="outputJSON"></pre>
+    </section>
+  </main>
+  <script src="chronotrack.js"></script>
+</body>
+</html>
