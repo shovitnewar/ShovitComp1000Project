@@ -1,7 +1,9 @@
+//Store the uploaded JSON data globally
 let appData = null;
+//Event listeners for file upload and save button
 document.getElementById('jsonFileInput').addEventListener('change', loadFile);
 document.getElementById('saveGoalsBtn').addEventListener('click', updateGoals);
-
+//Load and parse the uploaded JSON file 
 function loadFile(event) {
   const file = event.target.files[0];
   if (!file) return;
@@ -21,24 +23,28 @@ function loadFile(event) {
   };
   reader.readAsText(file);
 }
-
+//Display activites in the table with colour coded status
 function renderActivities(activities) {
   const tbody = document.querySelector('#activitiesTable tbody');
   tbody.innerHTML = '';
   activities.forEach(activity => {
     const tr = document.createElement('tr');
+    //Activity name column
     const nameTd = document.createElement('td');
     nameTd.textContent = activity.name || '';
+    //Category column
     const categoryTd = document.createElement('td');
     categoryTd.textContent = activity.category || '';
     const durationTd = document.createElement('td');
     durationTd.textContent = activity.duration || 0;
+    //Status badge column
     const productivityTd = document.createElement('td');
     const badge = document.createElement('span');
     const level = getProductivityLevel(activity.duration);
     badge.textContent = level.label;
     badge.className = `productivity-badge ${level.className}`;
     productivityTd.appendChild(badge);
+    //Add all columns to row
     tr.appendChild(nameTd);
     tr.appendChild(categoryTd);
     tr.appendChild(durationTd);
@@ -56,7 +62,7 @@ function getProductivityLevel(duration) {
     return { label: 'Healthy', className: 'high' };
   }
 }
-
+//Display goals with editable input fields 
 function renderGoals(goals) {
   const container = document.getElementById('goalsContainer');
   container.innerHTML = '';
@@ -75,7 +81,7 @@ function renderGoals(goals) {
     container.appendChild(div);
   });
 }
-
+//Save updated goals and trigger file download
 function updateGoals() {
   if (!appData || !Array.isArray(appData.goals)) return;
   const inputs = document.querySelectorAll('#goalsContainer input[type="number"]');
